@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد پایش HTTP</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <strong>داشبورد پایش HTTP</strong>
+  <button id="logout" hidden>خروج از حساب</button>
+</div></header>
+<main class="wrap">
+  <section id="auth" class="panel">
+    <h1 id="title">ورود به حساب</h1>
+    <form id="account">
+      <label>نام کاربری<input id="username" dir="ltr" autocomplete="username" required aria-describedby="hint"></label>
+      <small id="hint">۳ تا ۳۲ نویسه، فقط حروف انگلیسی، عدد و زیرخط</small>
+      <label>گذرواژه<input id="password" dir="ltr" type="password" autocomplete="current-password" required></label>
+      <small>۸ تا ۶۴ نویسه</small>
+      <div id="authMsg" role="status"></div>
+      <button class="primary" id="submitAuth">ورود</button>
+    </form>
+    <button class="link" id="switch">ساخت حساب جدید</button>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="row">
+      <h1>آدرس‌های من</h1>
+      <div class="actions"><button id="refresh">به‌روزرسانی</button><button class="primary" id="add">افزودن آدرس</button></div>
+    </div>
+    <div id="message" role="status"></div>
+    <div id="list"></div>
+    <section id="detail" hidden>
+      <h2>گزارش پایش</h2>
+      <div class="filters panel">
+        <label>آدرس<select id="selected" dir="ltr" required></select></label>
+        <label>تاریخ میلادی (UTC)<input type="date" id="date" dir="ltr" required max="9999-12-31"></label>
+      </div>
+      <div class="columns">
+        <article class="panel"><h3>آمار روزانه</h3><div id="stats" aria-live="polite"></div></article>
+        <article class="panel"><h3>هشدارهای آدرس</h3><div id="alerts" aria-live="polite"></div></article>
+      </div>
+    </section>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form id="settings">
+    <h2 id="heading"></h2>
+    <label>آدرس اینترنتی<input id="url" required dir="ltr" placeholder="https://"></label>
+    <label>بازهٔ پایش (۳۰ تا ۳۰۰ ثانیه)<input id="interval" required type="number" step="1" dir="ltr" min="30" max="300"></label>
+    <label>آستانهٔ خطا (۰ تا ۱۰۰)<input id="threshold" required type="number" step="1" dir="ltr" min="0" max="100"></label>
+    <div id="editMsg" role="status"></div>
+    <div class="actions"><button class="primary">ذخیره</button><button type="button" id="cancel">انصراف</button></div>
+  </form>
+</dialog>
+</body></html>
